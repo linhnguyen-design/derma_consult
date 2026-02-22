@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Kết quả hội chẩn</title>
+</head>
+
+<body>
+    <h2>Kết quả gợi ý từ AI</h2>
+
+    <p><b>Tuổi:</b> {{ age }}</p>
+    <p><b>Triệu chứng:</b> {{ symptom }}</p>
+
+    <ul>
+        {% for p in predictions %}
+        <li>{{ p.disease }} – {{ (p.confidence * 100) | round(1) }}%</li>
+        {% endfor %}
+    </ul>
+
+    <a href="/">← Quay lại</a>
+</body>
+
+</html>
